@@ -1,3 +1,5 @@
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/BefratusPL/CryptosFaucets_Bot?utm_source=badge)
+
 ### Bot does not work anymore - CAPTCHA added by website owners !!!
 
 ### If you would like to implement tensorjs CAPTCHA solver, please feel free to try
