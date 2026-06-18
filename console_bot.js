@@ -4,7 +4,8 @@ const fs = require('fs').promises;
 const select = require ('puppeteer-select')
 const puppeteer = require('puppeteer')
 
-const ONE_HOUR_MS = 3600000
+const { ONE_HOUR_MS, dateToPrint, randomOffset, duringToPrint, parseWebsites } = require('./lib/utils')
+
 const LAST_CALL_FS = 'lastCall'
 const WEBSITES_FS = 'config/websites.txt'
 
@@ -75,34 +76,6 @@ const getWakeUpTs = async() => {
   }
 }
 
-const dateToPrint = () => {
-  const now = new Date();
-  return '[' + now.getHours() + 'h' + ( (now.getMinutes() < 10 ? '0' : '') + now.getMinutes() ) + '] '
-}
-
-/**
- * Add random offset between #start and #end. The aim of this function is to
- * add some random between actions to avoid suspicion
- *
- * @return {number} between 1 second and 5 minutes
- */
-const randomOffset = () => {
-  const start = 1000  // 1 second
-  const end =  300000  // 5 minutes
-  return Math.floor(Math.random() * (end - start + 1) + start)
-}
-
-const duringToPrint = (timeInMs, offsetInMs = 0) => {
-  const timeDate = new Date(timeInMs + offsetInMs)
-  let offsetMsg = ''
-  if (offsetInMs > 0) {
-    const offsetDate = new Date(offsetInMs)
-    offsetMsg = '[including offset=' + (offsetDate.getMinutes() > 0 ? offsetDate.getMinutes() + 'm ' : '') +
-        offsetDate.getSeconds() + 's]'
-  }
-  return (timeDate.getMinutes() > 0 ? timeDate.getMinutes() + ' min ' : '') + timeDate.getSeconds() + ' seconds ' + offsetMsg
-}
-
 /**
  * MAIN
  */
@@ -113,7 +86,7 @@ const duringToPrint = (timeInMs, offsetInMs = 0) => {
   console.log('Use email:', email)
   console.log("\n  🍀 Good Luck!\n")
   const websitesFs = await fs.readFile(WEBSITES_FS, 'utf8')
-  const websites = websitesFs.replace(/\n/g, '').split(',').map(x => x + '/set-language/en')
+  const websites = parseWebsites(websitesFs)
 
   while (true) {  // Daemon
 

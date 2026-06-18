@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.html",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "bench": "vitest bench --run"
   },
   "author": "Nicholas Stepanov",
   "license": "MIT",
@@ -13,5 +14,9 @@
     "dotenv": "^8.2.0",
     "puppeteer": "^5.5.0",
     "puppeteer-select": "^1.0.3"
+  },
+  "devDependencies": {
+    "@codspeed/vitest-plugin": "^5.6.0",
+    "vitest": "^4.1.9"
   }
 }
